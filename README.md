@@ -1,58 +1,38 @@
-# Boxing Punch Detector 🥊👀
+# Boxing Punch Detector
 
-A computer vision side project that detects a fighter's **stance** and classifies whether a movement is a **punch candidate** using **MediaPipe** and **OpenCV**. Inspired by [Jabbr](https://jabbr.io).
+A side project that detects a fighter's stance and figures out whether a movement is a punch candidate, using MediaPipe and OpenCV. I train boxing and wanted to see if I could build something like Jabbr from scratch, just to understand how it works under the hood.
 
-## Overview
+It runs on a live webcam feed or pre-recorded video and draws the pose skeleton over the frame in real time.
 
-This project uses pose estimation via MediaPipe to track a boxer's body landmarks in real-time. It analyses joint positions and motion to:
-1. Identify the fighter's stance (orthodox or southpaw)
-2. Detect whether a movement qualifies as a punch attempt
+## How it works
 
-Great at the intersection of two passions: **computer vision** and **boxing**.
+MediaPipe Pose extracts 33 body landmarks per frame. From those landmarks, the code works out the fighter's stance based on foot and shoulder orientation, then watches the wrist velocity and elbow extension angle to flag movements that look like punches.
+
+It is not perfect, but it is surprisingly decent for a weekend project.
 
 ## Features
 
-- 🧘 **Stance Detection** — Classifies orthodox vs. southpaw based on body orientation
-- 🥊 **Punch Candidate Detection** — Detects arm extension patterns consistent with punching
-- 🎥 **Real-Time Processing** — Works on live webcam feed or pre-recorded video
-- 📊 **Pose Landmark Visualisation** — Overlay of MediaPipe skeleton on the video feed
+- Stance detection: orthodox vs southpaw based on body position
+- Punch candidate detection based on arm extension patterns
+- Real-time processing on webcam or video file
+- Pose landmark overlay drawn on the video feed
 
-## Tech Stack
+## Built with
 
-| Tool | Purpose |
-|------|---------|
-| Python 3 | Core language |
-| MediaPipe | Pose estimation & landmark detection |
-| OpenCV | Video capture and frame processing |
-| NumPy | Numerical operations |
+- Python 3
+- MediaPipe
+- OpenCV
+- NumPy
 
-## Getting Started
+## Running it
 
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/gauravnaudiyal/boxing_puncher_detector.git
-   cd boxing_puncher_detector
-   ```
-2. Install dependencies:
-   ```bash
-   pip install mediapipe opencv-python numpy
-   ```
-3. Run the detector:
-   ```bash
-   python main.py
-   ```
-4. Stand in front of your webcam and throw some punches!
+```bash
+git clone https://github.com/gauravnaudiyal/boxing_puncher_detector.git
+cd boxing_puncher_detector
+pip install mediapipe opencv-python numpy
+python main.py
+```
 
-## How It Works
+Stand in front of your webcam, get into a stance, and start throwing punches.
 
-1. **Pose Estimation** — MediaPipe Pose extracts 33 body landmarks per frame
-2. **Stance Classification** — Foot and shoulder positions determine stance orientation
-3. **Punch Detection** — Wrist velocity and elbow extension angles flag punch candidates
-
-## Inspiration
-
-Inspired by **Jabbr**, an AI boxing training tool. This is a personal exploration of how CV can be applied to combat sports training and analysis.
-
----
-
-*Developed by [Gaurav Naudiyal](https://github.com/gauravnaudiyal) — MSc Computer Science, Trinity College Dublin*
+Inspired by Jabbr. Developed by Gaurav Naudiyal.
